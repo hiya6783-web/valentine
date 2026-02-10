@@ -1,65 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For You ❤️</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine ❤️</title>
+
+<style>
     body {
-      margin: 0;
-      padding: 0;
-      background: #ffe6f0;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      text-align: center;
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        text-align: center;
     }
+
     .box {
-      background: white;
-      padding: 25px;
-      border-radius: 20px;
-      width: 90%;
-      max-width: 400px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        z-index: 10;
     }
+
     h1 {
-      color: #ff3366;
-      font-size: 22px;
+        color: #ff3366;
     }
+
     button {
-      width: 100%;
-      margin: 10px 0;
-      padding: 12px;
-      font-size: 18px;
-      border: none;
-      border-radius: 12px;
-      background: #ff3366;
-      color: white;
-      cursor: pointer;
+        margin: 10px;
+        padding: 12px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        background: #ff3366;
+        color: white;
+        cursor: pointer;
     }
+
     button:hover {
-      background: #e6004c;
+        background: #e62e5c;
     }
-  </style>
+
+    .heart {
+        position: absolute;
+        top: -20px;
+        color: red;
+        font-size: 20px;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
 </head>
+
 <body>
 
-  <div class="box">
-    <h1>Will you be my Valentine for the rest of my life? 💖</h1>
+<div class="box" id="content">
+    <h1>Will you be my Valentine for the rest of my life? 💘</h1>
+    <button onclick="startLove()">Yes ❤️</button>
+    <button onclick="startLove()">Absolutely Yes 💕</button>
+    <button onclick="startLove()">A</button>
+    <button onclick="startLove()">B</button>
+</div>
 
-    <button onclick="love()">a. Yes</button>
-    <button onclick="love()">b. Absolutely Yes</button>
-    <button onclick="love()">c. a</button>
-    <button onclick="love()">d. b</button>
-  </div>
+<script>
+function startLove() {
+    document.getElementById("content").innerHTML =
+        "<h1>I love you forever ❤️</h1>";
 
-  <script>
-    function love() {
-      alert("YAY!!! I LOVE YOU ❤️🥰");
-    }
-  </script>
+    setInterval(createHeart, 200);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+</script>
 
 </body>
 </html>
+
